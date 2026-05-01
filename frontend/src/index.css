@@ -1,0 +1,507 @@
+:root {
+  font-family: "IBM Plex Sans", "PingFang SC", "Segoe UI", sans-serif;
+  color: #1f2933;
+  background: #f4f6f8;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+.app-sider {
+  background: #1f2a37 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-block {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 26px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: #1fb6a6;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 28px 0 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.top-subnav {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0 !important;
+}
+
+.top-subnav .ant-menu-item {
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.app-content {
+  padding: 18px 24px 24px;
+}
+
+.workbench-grid {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 16px;
+  min-height: calc(100vh - 106px);
+}
+
+.module-tree-panel,
+.workspace-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.module-tree-panel {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.module-tree-header,
+.panel-header,
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workspace-panel {
+  min-width: 0;
+  padding: 16px;
+}
+
+.full-workspace {
+  min-height: calc(100vh - 106px);
+}
+
+.panel-header {
+  margin-bottom: 14px;
+}
+
+.panel-header h4 {
+  margin: 0 !important;
+}
+
+.toolbar-row {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.definition-mode-row {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.mode-placeholder {
+  display: grid;
+  min-height: 360px;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  border: 1px dashed #d9e2ec;
+  border-radius: 8px;
+  color: #667085;
+  text-align: center;
+}
+
+.mode-placeholder .anticon {
+  color: #1fb6a6;
+  font-size: 28px;
+}
+
+.mode-placeholder h5 {
+  margin: 0 !important;
+}
+
+.compact-table .ant-table {
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.compact-table .ant-table-thead > tr > th {
+  background: #f8fafc !important;
+  font-weight: 600;
+}
+
+.clickable-table .ant-table-row {
+  cursor: pointer;
+}
+
+.table-link {
+  height: auto;
+  padding: 0;
+  font-weight: 600;
+}
+
+.path-text {
+  display: block;
+  max-width: min(52vw, 720px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawer-form .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.rule-block {
+  padding: 12px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.debug-workbench {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  min-height: calc(100vh - 106px);
+}
+
+.debug-workbench.collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.debug-sidebar,
+.debug-main {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.debug-workbench.collapsed .debug-sidebar {
+  display: none;
+}
+
+.debug-sidebar {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.debug-sidebar-toggle {
+  position: absolute;
+  z-index: 2;
+  margin: 10px;
+}
+
+.debug-draft-list {
+  overflow: auto;
+}
+
+.debug-draft-item {
+  cursor: pointer;
+  padding: 10px 8px !important;
+  border-radius: 8px;
+}
+
+.debug-draft-item:hover {
+  background: #f1f5f9;
+}
+
+.debug-draft-item.active {
+  background: #e8faf8;
+}
+
+.debug-main {
+  min-width: 0;
+  padding: 16px;
+}
+
+.debug-toolbar,
+.request-line,
+.debug-response-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.debug-toolbar {
+  margin-bottom: 14px;
+}
+
+.debug-toolbar h4 {
+  margin: 0 !important;
+}
+
+.debug-title-block {
+  min-width: 280px;
+}
+
+.space-selector {
+  min-width: 168px;
+}
+
+.request-line {
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.request-line .ant-form-item {
+  margin-bottom: 0;
+}
+
+.request-line .ant-form-item:nth-child(3) {
+  flex: 1;
+}
+
+.debug-request-form .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.debug-response-panel {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f4;
+}
+
+.debug-response-header {
+  margin-bottom: 8px;
+}
+
+.page-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.case-list-card {
+  height: calc(100vh - 160px);
+  overflow: auto;
+}
+
+.case-list-item {
+  cursor: pointer;
+  padding: 14px 12px !important;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.case-list-item:hover {
+  background: #f1f5f9;
+}
+
+.case-list-item.active {
+  background: #e8faf8;
+}
+
+.centered-panel {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+
+.code-block {
+  margin: 0 !important;
+  padding: 14px 16px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #102a43;
+  color: #f6f7fb;
+  font-family: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", monospace;
+  white-space: pre-wrap;
+}
+
+.automation-workbench .module-tree-panel {
+  gap: 14px;
+}
+
+.scenario-drawer .ant-form-item {
+  margin-bottom: 0;
+}
+
+.scenario-control-strip {
+  padding: 10px 12px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.scenario-base-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 12px;
+}
+
+.scenario-step-toolbar,
+.scenario-step-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scenario-step-toolbar {
+  padding: 12px 14px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.scenario-step-card {
+  align-items: stretch;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+}
+
+.scenario-step-index {
+  display: grid;
+  flex: 0 0 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e8faf8;
+  color: #087f74;
+  font-weight: 700;
+}
+
+.scenario-step-fields {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 12px;
+}
+
+.scenario-step-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.scenario-step-actions .ant-form-item {
+  margin-bottom: 0;
+}
+
+.ant-menu-dark,
+.ant-menu-dark .ant-menu-sub {
+  background: transparent !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: rgba(31, 182, 166, 0.18) !important;
+}
+
+@media (max-width: 991px) {
+  .app-header {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px 14px 0;
+  }
+
+  .top-subnav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .top-subnav .ant-menu-item {
+    height: 44px;
+  }
+
+  .app-content {
+    padding: 14px;
+  }
+
+  .workbench-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .debug-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .debug-workbench.collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .module-tree-panel {
+    min-height: auto;
+  }
+
+  .toolbar-row,
+  .panel-header,
+  .debug-toolbar,
+  .request-line,
+  .debug-response-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .case-list-card {
+    height: auto;
+  }
+
+  .scenario-base-grid,
+  .scenario-step-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-step-card,
+  .scenario-step-actions {
+    flex-direction: column;
+  }
+
+  .scenario-step-actions {
+    align-items: flex-start;
+  }
+}
